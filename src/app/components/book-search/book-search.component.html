@@ -1,0 +1,65 @@
+<div class="search-page">
+  <div class="hero">
+    <h1 class="logo">📚 BookFinder</h1>
+    <p class="tagline">Search any book and compare prices across all major stores</p>
+
+    <div class="search-type-toggle">
+      <button
+        class="toggle-btn"
+        [class.active]="searchType === 'title'"
+        (click)="searchType = 'title'">
+        By Title
+      </button>
+      <button
+        class="toggle-btn"
+        [class.active]="searchType === 'author'"
+        (click)="searchType = 'author'">
+        By Author
+      </button>
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        [(ngModel)]="query"
+        (keydown)="onKeydown($event)"
+        [placeholder]="searchType === 'author' ? 'Enter author name e.g. J.K. Rowling...' : 'Search by title or ISBN...'"
+        class="search-input"
+      />
+<button (click)="search()" class="search-btn" [disabled]="loading">
+        {{ loading ? 'Searching...' : 'Search' }}
+      </button>
+    </div>
+  </div>
+
+  <div class="results-section">
+    <div *ngIf="loading" class="loading-spinner">
+      <div class="spinner"></div>
+      <p>Finding books...</p>
+    </div>
+
+    <div *ngIf="error" class="error-msg">{{ error }}</div>
+
+    <div *ngIf="searched && !loading && books.length === 0 && !error" class="no-results">
+      No books found for "{{ query }}". Try a different search.
+    </div>
+
+    <p *ngIf="books.length > 0" class="result-count">
+      Showing {{ books.length }} of {{ total | number }} results for
+      <strong>"{{ query }}"</strong>
+      <span class="search-type-tag">{{ searchType === 'author' ? 'Author' : 'Title' }}</span>
+    </p>
+
+    <div class="book-grid">
+      <app-book-card *ngFor="let book of books" [book]="book"></app-book-card>
+    </div>
+
+    <div *ngIf="hasMore && !loading" class="load-more-wrap">
+      <button (click)="loadMore()" class="load-more-btn" [disabled]="loadingMore">
+        {{ loadingMore ? 'Loading...' : 'Load More Results' }}
+      </button>
+      <p class="load-more-hint" *ngIf="!loadMoreError">{{ total - books.length | number }} more results available</p>
+      <p class="load-more-hint error" *ngIf="loadMoreError">{{ loadMoreError }}</p>
+    </div>
+  </div>
+</div>

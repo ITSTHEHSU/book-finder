@@ -1,0 +1,36 @@
+<div class="card">
+  <div class="card-top">
+    <div class="cover-wrap">
+      <img
+        *ngIf="book.thumbnail"
+        [src]="book.thumbnail"
+        [alt]="book.title"
+        class="cover"
+      />
+      <div *ngIf="!book.thumbnail" class="no-cover">No Cover</div>
+    </div>
+
+    <div class="info">
+      <h3 class="title">{{ book.title }}</h3>
+      <p class="authors">{{ book.authors.join(', ') }}</p>
+      <p *ngIf="book.publishedDate" class="pub-date">{{ book.publishedDate }}</p>
+      <p class="description">{{ shortDescription }}</p>
+    </div>
+  </div>
+
+  <div class="store-links">
+    <p class="store-label">Buy this book:</p>
+    <div class="links-row">
+      <a
+        *ngFor="let store of storeLinks"
+        [href]="store.url"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="store-btn"
+        [style.background-color]="store.color"
+      >
+        {{ store.name }}
+      </a>
+    </div>
+  </div>
+</div>
